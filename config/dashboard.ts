@@ -13,6 +13,9 @@ export const sidebarLinks: SidebarNavItem[] = [
         authorizeOnly: UserRole.ADMIN,
       },
       { href: "/dashboard", icon: "dashboard", title: "Dashboard" },
+      { href: "/dashboard/channels", icon: "laptop", title: "Channels" },
+      { href: "/dashboard/scripts", icon: "post", title: "Scripts" },
+      { href: "/dashboard/mindmaps", icon: "logo", title: "Mind Maps" },
       {
         href: "/dashboard/billing",
         icon: "billing",

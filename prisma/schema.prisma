@@ -6,8 +6,8 @@ generator client {
 }
 
 datasource db {
-  provider     = "postgresql"
-  url          = env("DATABASE_URL")
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 enum UserRole {
@@ -67,6 +67,12 @@ model User {
   stripePriceId          String?   @map(name: "stripe_price_id")
   stripeCurrentPeriodEnd DateTime? @map(name: "stripe_current_period_end")
 
+  // YoutubePlanner 业务关联
+  channels  Channel[]
+  scripts   Script[]
+  mindMaps  MindMap[]
+  apiConfig ApiConfig?
+
   @@map(name: "users")
 }
 
@@ -77,4 +83,92 @@ model VerificationToken {
 
   @@unique([identifier, token])
   @@map(name: "verification_tokens")
+}
+
+// ==========================================
+// YoutubePlanner 业务模型
+// ==========================================
+
+// 频道模型
+model Channel {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  youtubeUrl  String?
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scripts     Script[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@map(name: "channels")
+}
+
+// 脚本模型
+model Script {
+  id          String       @id @default(cuid())
+  title       String
+  content     String       @db.Text
+  status      ScriptStatus @default(DRAFT)
+  difficulty  Int          @default(1)
+  publishDate DateTime?
+  channelId   String
+  channel     Channel      @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryId  String?
+  category    Category?    @relation(fields: [categoryId], references: [id])
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([userId])
+  @@index([channelId])
+  @@map(name: "scripts")
+}
+
+// 思维导图模型
+model MindMap {
+  id        String   @id @default(cuid())
+  name      String
+  nodes     Json // React Flow nodes 数据
+  edges     Json // React Flow edges 数据
+  scriptId  String? // 可关联到脚本
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map(name: "mindmaps")
+}
+
+// 分类模型
+model Category {
+  id        String   @id @default(cuid())
+  name      String
+  color     String   @default("#3B82F6")
+  scripts   Script[]
+  createdAt DateTime @default(now())
+
+  @@map(name: "categories")
+}
+
+// API 配置模型 (存储用户的 AI API 密钥)
+model ApiConfig {
+  id           String  @id @default(cuid())
+  userId       String  @unique
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  geminiKey    String? @db.Text // Google Gemini API Key
+  defaultModel String  @default("gemini-1.5-pro")
+
+  @@map(name: "api_configs")
+}
+
+// 脚本状态枚举
+enum ScriptStatus {
+  DRAFT
+  IN_PROGRESS
+  REVIEW
+  COMPLETED
 }

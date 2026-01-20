@@ -103,7 +103,19 @@ export const Icons = {
   home: Home,
   laptop: Laptop,
   lineChart: LineChart,
-  logo: Puzzle,
+  logo: ({ ...props }: any) => (
+    <img
+      src="/logo.png"
+      alt="Logo"
+      {...props}
+      style={{
+        width: "32px",
+        height: "32px",
+        objectFit: "contain",
+        ...props.style,
+      }}
+    />
+  ),
   media: Image,
   messages: MessagesSquare,
   moon: Moon,

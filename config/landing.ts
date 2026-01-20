@@ -2,50 +2,50 @@ import { FeatureLdg, InfoLdg, TestimonialType } from "types";
 
 export const infos: InfoLdg[] = [
   {
-    title: "Empower your projects",
+    title: "AI-Powered Script Writing",
     description:
-      "Unlock the full potential of your projects with our open-source SaaS platform. Collaborate seamlessly, innovate effortlessly, and scale limitlessly.",
-    image: "/_static/illustrations/work-from-home.jpg",
+      "Generate engaging video scripts in seconds using advanced AI. Overcome writer's block and stream your content creation process.",
+    image: "/_static/illustrations/feature-script.png",
     list: [
       {
-        title: "Collaborative",
-        description: "Work together with your team members in real-time.",
+        title: "Smart Generation",
+        description: "Generate drafts based on titles and keywords.",
         icon: "laptop",
       },
       {
-        title: "Innovative",
-        description: "Stay ahead of the curve with access constant updates.",
+        title: "Tone Adjustment",
+        description: "Customize the tone to match your channel's style.",
         icon: "settings",
       },
       {
-        title: "Scalable",
+        title: "SEO Optimized",
         description:
-          "Our platform offers the scalability needed to adapt to your needs.",
+          "Scripts designed to engage viewers and rank higher.",
         icon: "search",
       },
     ],
   },
   {
-    title: "Seamless Integration",
+    title: "Visual Idea Mapping",
     description:
-      "Integrate our open-source SaaS seamlessly into your existing workflows. Effortlessly connect with your favorite tools and services for a streamlined experience.",
-    image: "/_static/illustrations/work-from-home.jpg",
+      "Organize your thoughts and video structures with interactive mind maps. Visualize connections and plan complex series effortlessly.",
+    image: "/_static/illustrations/feature-mindmap.png",
     list: [
       {
-        title: "Flexible",
+        title: "Drag & Drop",
         description:
-          "Customize your integrations to fit your unique requirements.",
+          "Intuitive interface for building content structures.",
         icon: "laptop",
       },
       {
-        title: "Efficient",
-        description: "Streamline your processes and reducing manual effort.",
+        title: "Script Integration",
+        description: "Link mind map nodes directly to your scripts.",
         icon: "search",
       },
       {
-        title: "Reliable",
+        title: "Real-time Save",
         description:
-          "Rely on our robust infrastructure and comprehensive documentation.",
+          "Never lose an idea with automatic cloud saving.",
         icon: "settings",
       },
     ],
@@ -54,97 +54,69 @@ export const infos: InfoLdg[] = [
 
 export const features: FeatureLdg[] = [
   {
-    title: "Feature 1",
+    title: "AI Script Generator",
     description:
-      "Amet praesentium deserunt ex commodi tempore fuga voluptatem. Sit, sapiente.",
-    link: "/",
-    icon: "nextjs",
-  },
-  {
-    title: "Feature 2",
-    description:
-      "Amet praesentium deserunt ex commodi tempore fuga voluptatem. Sit, sapiente.",
+      "Generate high-quality video scripts tailored to your niche.",
     link: "/",
     icon: "google",
   },
   {
-    title: "Feature 3",
+    title: "Channel Management",
     description:
-      "Amet praesentium deserunt ex commodi tempore fuga voluptatem. Sit, sapiente.",
-    link: "/",
-    icon: "gitHub",
-  },
-  {
-    title: "Feature 4",
-    description:
-      "Amet praesentium deserunt ex commodi tempore fuga voluptatem. Sit, sapiente.",
+      "Manage multiple YouTube channels and track their content pipelines.",
     link: "/",
     icon: "laptop",
   },
   {
-    title: "Feature 5",
+    title: "Mind Map Planner",
     description:
-      "Amet praesentium deserunt ex commodi tempore fuga voluptatem. Sit, sapiente.",
+      "Visualize your video ideas with our powerful mind mapping tool.",
+    link: "/",
+    icon: "gitHub",
+  },
+  {
+    title: "SEO Tools",
+    description:
+      "Optimize your titles and descriptions for maximum reach (Coming Soon).",
+    link: "/",
+    icon: "search",
+  },
+  {
+    title: "Team Collaboration",
+    description:
+      "Invite editors and writers to collaborate on your projects (Coming Soon).",
     link: "/",
     icon: "user",
   },
   {
-    title: "Feature 6",
+    title: "Content Calendar",
     description:
-      "Amet praesentium deserunt ex commodi tempore fuga voluptatem. Sit, sapiente.",
+      "Schedule and track your uploads with a visual calendar (Coming Soon).",
     link: "/",
-    icon: "copy",
+    icon: "post",
   },
 ];
 
 export const testimonials: TestimonialType[] = [
   {
-    name: "John Doe",
-    job: "Full Stack Developer",
+    name: "Alex Creator",
+    job: "YouTuber (100k+ subs)",
     image: "https://randomuser.me/api/portraits/men/1.jpg",
     review:
-      "The next-saas-stripe-starter repo has truly revolutionized my development workflow. With its comprehensive features and seamless integration with Stripe, I've been able to build and deploy projects faster than ever before. The documentation is clear and concise, making it easy to navigate through the setup process. I highly recommend next-saas-stripe-starter to any developer.",
+      "YoutubePlanner has completely changed how I plan my videos. The AI script generation is a game changer!",
   },
   {
-    name: "Alice Smith",
-    job: "UI/UX Designer",
+    name: "Sarah Vlog",
+    job: "Lifestyle Vlogger",
     image: "https://randomuser.me/api/portraits/women/2.jpg",
     review:
-      "Thanks to next-saas-stripe-starter, I've been able to create modern and attractive user interfaces in record time. The starter kit provides a solid foundation for building sleek and intuitive designs, allowing me to focus more on the creative aspects of my work.",
+      "I love the mind map feature. It helps me organize my messy thoughts into coherent video series.",
   },
   {
-    name: "David Johnson",
-    job: "DevOps Engineer",
+    name: "Tech Reviewer",
+    job: "Tech Channel",
     image: "https://randomuser.me/api/portraits/men/3.jpg",
     review:
-      "Thanks to next-saas-stripe-starter, I was able to streamline the entire process and get payments up and running in no time. ",
-  },
-  {
-    name: "Michael Wilson",
-    job: "Project Manager",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
-    review:
-      "I'm impressed by the quality of code and clear documentation of next-saas-stripe-starter. Kudos to the team!",
-  },
-  {
-    name: "Sophia Garcia",
-    job: "Data Analyst",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
-    review:
-      "next-saas-stripe-starter provided me with the tools I needed to efficiently manage user data. Thank you so much!",
-  },
-  {
-    name: "Emily Brown",
-    job: "Marketing Manager",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-    review:
-      "next-saas-stripe-starter has been an invaluable asset in my role as a marketing manager. With its seamless integration with Stripe, I've been able to launch targeted marketing campaigns with built-in payment functionality, allowing us to monetize our products and services more effectively.",
-  },
-  {
-    name: "Jason Stan",
-    job: "Web Designer",
-    image: "https://randomuser.me/api/portraits/men/9.jpg",
-    review:
-      "Thanks to next-saas-stripe-starter, I've been able to create modern and attractive user interfaces in record time. The starter kit provides a solid foundation for building sleek and intuitive designs, allowing me to focus more on the creative aspects of my work.",
+      "Managing multiple channels was a nightmare until I found this tool. Highly recommended!",
   },
 ];
